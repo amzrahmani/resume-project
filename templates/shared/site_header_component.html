@@ -1,0 +1,40 @@
+<header class="header box">
+    <div class="header__left">
+        <div class="header__photo">
+            {% if profile.avatar %}
+                <img class="header__photo-img" src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}">
+            {% else %}
+                <img class="header__photo-img" src="/static/img/photo_2025-09-29_00-36-22.jpg" alt="{{ profile.full_name }}">
+            {% endif %}
+        </div>
+        <div class="header__base-info">
+            <h4 class="title title--h4">{{ profile.full_name }}</h4>
+            <div class="status">{{ profile.bio }}</div>
+            <ul class="header__social">
+                {% if profile.facebook_url %}
+                    <li><a href="{{ profile.facebook_url }}"><i class="font-icon icon-facebook1"></i></a></li>
+                {% endif %}
+                {% if profile.twitter_url %}
+                    <li><a href="{{ profile.twitter_url }}"><i class="font-icon icon-twitter1"></i></a></li>
+                {% endif %}
+                {% if profile.instagram_url %}
+                    <li><a href="{{ profile.instagram_url }}"><i class="font-icon icon-instagram1"></i></a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+    <div class="header__right">
+        <ul class="header__contact">
+            {% if profile.email %}
+                <li><span class="overhead">ایمیل</span>{{ profile.email }}</li>{% endif %}
+            {% if profile.phone %}
+                <li><span class="overhead">تلفن</span>{{ profile.phone }}</li>{% endif %}
+        </ul>
+        <ul class="header__contact">
+            {% if profile.birth_date %}
+                <li><span class="overhead">تولد</span>{{ profile.birth_date }}</li>{% endif %}
+            {% if profile.birth_place %}
+                <li><span class="overhead">محل تولد</span>{{ profile.birth_place }}</li>{% endif %}
+        </ul>
+    </div>
+</header>

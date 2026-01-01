@@ -1,0 +1,14 @@
+{% extends 'shared/layout.html' %}
+
+{% block content %}
+    <div class="col-12 col-md-12 col-lg-10">
+        <div class="box box-content">
+
+            {% include 'resume/partials/_header.html' %}
+            {% include 'resume/partials/_education.html' %}
+            {% include 'resume/partials/_experience.html' %}
+            {% include 'resume/partials/_skills.html' %}
+
+        </div>
+    </div>
+{% endblock %}

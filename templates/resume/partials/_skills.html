@@ -1,0 +1,22 @@
+<h2 class="title title--h3">مهارت‌ها</h2>
+
+<div class="box box__border">
+    {% for skill in skills %}
+        <div class="progress mb-3">
+            <div class="progress-bar"
+                 role="progressbar"
+                 aria-valuenow="{{ skill.percent }}"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 style="width: {{ skill.percent }}%; z-index: 2;">
+                <div class="progress-text">
+                    <span>{{ skill.title }}</span>
+                    <span>{{ skill.percent }}%</span>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>هنوز مهارتی اضافه نشده است.</p>
+    {% endfor %}
+</div>
+

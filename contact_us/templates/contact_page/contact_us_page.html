@@ -1,0 +1,53 @@
+{% extends 'shared/layout.html' %}
+
+{% block content %}
+    <div class="box box-content">
+        <div class="pb-2">
+            <h1 class="title title--h1 first-title title__separate">تماس با ما</h1>
+        </div>
+
+        <!-- Contact -->
+
+        <h2 class="title title--h3">فرم تماس</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} text-center">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form  action="{% url 'contact_us_page' %}" method="post" >
+            {% csrf_token %}
+            <div class="row">
+                <div class="form-group col-12 col-md-6  {% if form.full_name.errors %}  text-danger {% endif %}">
+                    {{ form.full_name.label_tag }}
+                    {{ form.full_name }}
+                    {{ form.full_name.errors }}
+                    <div class="help-block with-errors"></div>
+                </div>
+                <div class="form-group col-12 col-md-6">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                    <div class="help-block with-errors"></div>
+                </div>
+                <div class="form-group col-12 col-md-12">
+                    {{ form.messages.label_tag }}
+                    {{ form.messages }}
+                    {{ form.messages.errors }}
+                    <div class="help-block with-errors"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-6 order-2 order-md-1 text-center text-md-left">
+                    <div id="validator-contact" class="hidden"></div>
+                </div>
+                <div class="col-12 col-md-6 order-1 order-md-2 text-left">
+                    <button type="submit" class="btn "><i class="font-icon icon-send"></i> پیام بفرستید</button>
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+
+

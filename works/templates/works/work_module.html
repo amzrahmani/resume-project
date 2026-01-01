@@ -1,0 +1,43 @@
+{% extends 'shared/layout.html' %}
+
+{% block content %}
+
+    <div class="col-12 col-md-12 col-lg-10">
+        <div class="box box-content">
+            <div class="pb-2">
+                <h1 class="title title--h1 first-title title__separate">نمونه کارها</h1>
+            </div>
+
+            <div class="gallery-grid js-grid-row js-filter-container">
+                <div class="gutter-sizer"></div>
+
+                {% for project in projects %}
+                    <figure class="gallery-grid__item category-{{ project.category.slug }}">
+
+                        <a href="{% url 'project_detail' project.slug %}" class="gallery-grid__link">
+                            <div class="gallery-grid__image-wrap">
+                                <img
+                                        class="gallery-grid__image cover"
+                                        src="{{ project.image.url }}"
+                                        alt="{{ project.title }}"
+                                />
+                            </div>
+
+                            <figcaption class="gallery-grid__caption">
+                                <h4 class="title title--h6 gallery-grid__title">
+                                    {{ project.title }}
+                                </h4>
+                                <span class="gallery-grid__category">
+                                {{ project.category.title }}
+                            </span>
+                            </figcaption>
+                        </a>
+
+                    </figure>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

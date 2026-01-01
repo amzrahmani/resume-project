@@ -1,0 +1,48 @@
+{% extends 'shared/layout.html' %}
+
+{% block content %}
+    <div class="col-12 col-md-12 col-lg-10">
+        <div class="box box-content">
+
+            <h1 class="title title--h1">
+                {{ project.title }}
+            </h1>
+
+            <div class="project-detail__image">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}"
+                     style="max-width:100%; border-radius:12px;">
+            </div>
+
+            <p class="project-detail__description">
+                {{ project.short_description }}
+            </p>
+
+            <p>
+                <strong>تکنولوژی‌ها:</strong>
+                {{ project.tech_stack }}
+            </p>
+
+            <p>
+                <strong>دسته‌بندی:</strong>
+                {{ project.category.name }}
+            </p>
+                {% if project.github_url %}
+                   <div class=" text-center m-3">
+                    <a href="{{ project.github_url }}" target="_blank" class="btn ">
+                        گیت‌هاب پروژه
+                    </a>
+                   </div>
+                {% endif %}
+
+
+            {% if project.live_demo_url %}
+                <a href="{{ project.live_demo_url }}" target="_blank" class="btn ">
+                    دمو آنلاین
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+{% endblock %}
+
+

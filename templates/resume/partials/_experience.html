@@ -1,0 +1,12 @@
+<h2 class="title title--h3">تجربه</h2>
+<div class="timeline">
+    {% for exp in experiences %}
+        <article class="timeline__item">
+            <h5 class="title title--h5 timeline__title">{{ exp.job_title }} - {{ exp.company }}</h5>
+            <span class="timeline__period">{{ exp.start_year }} - {{ exp.end_year }}</span>
+            <p class="timeline__description">{{ exp.description }}</p>
+        </article>
+    {% empty %}
+        <p>هنوز تجربه‌ای اضافه نشده است.</p>
+    {% endfor %}
+</div>

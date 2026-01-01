@@ -1,0 +1,12 @@
+<h2 class="title title--h3">تحصیلات</h2>
+<div class="timeline">
+    {% for edu in educations %}
+        <article class="timeline__item">
+            <h5 class="title title--h5 timeline__title">{{ edu.degree }} - {{ edu.institute }}</h5>
+            <span class="timeline__period">{{ edu.start_year }} - {{ edu.end_year }}</span>
+            <p class="timeline__description">{{ edu.description }}</p>
+        </article>
+    {% empty %}
+        <p>هنوز تحصیلاتی اضافه نشده است.</p>
+    {% endfor %}
+</div>
